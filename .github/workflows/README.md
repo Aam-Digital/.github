@@ -9,7 +9,7 @@ Inputs, secrets and outputs are documented in the `workflow_call` section at the
 | [`edge-version.yml`](edge-version.yml) | Computes the version of an edge build (`1.4.1-edge.5`) | `push` to the default branch | `contents: read` | `<job> / version` |
 | [`release.yml`](release.yml) | Creates the next full release with semantic-release | `push` to the default branch, or `workflow_dispatch` | `contents: read` (+ PAT as secret `token`) | `<job> / release` |
 | [`image-cleanup.yml`](image-cleanup.yml) | Deletes the `pr-<n>` image when a PR closes, or the edge images (`tags: "*-edge.*"`) after a full release; then untagged images older than 2 days | `pull_request: closed`, `release: published` | `actions: write`, `packages: write` | `<job> / cleanup` |
-| [`pr-title-lint.yml`](pr-title-lint.yml) | Checks that PR titles follow Conventional Commits | `pull_request_target` | `pull-requests: read` | `<job> / Validate PR title` |
+| [`pr-title-lint.yml`](pr-title-lint.yml) | Checks that PR titles follow Conventional Commits | `pull_request` | `pull-requests: read` | `<job> / Validate PR title` |
 | [`actionlint.yml`](actionlint.yml) | Lints the repository's workflows (with shellcheck) | `pull_request`, `push` | `contents: read` | `<job> / actionlint` |
 
 `ci.yml` is this repository's own CI; it is not meant to be called.
@@ -40,8 +40,8 @@ jobs:
   check, so update the required checks of the ruleset when that PR merges. Skipped jobs (e.g. `merge` when `push` is
   false) count as passed.
 - `pr-title-lint.yml` only works with squash-only merging and the PR title as commit title. Call it on
-  `pull_request_target` with the comment `# zizmor: ignore[dangerous-triggers]` on that line, otherwise `qlty check`
-  fails.
+  `pull_request`: it only reads the PR title, and GitHub blocks `pull_request_target` on public repositories by
+  default.
 - PR images carry only their `pr-<n>` tag (otherwise the cleanup keeps them). PRs from forks build with `push: false`.
 
 Complete examples: [replication-backend](https://github.com/Aam-Digital/replication-backend/tree/master/.github/workflows)

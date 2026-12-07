@@ -3,9 +3,8 @@
 # (or another conventional-commits release tool) reads to determine the next release version.
 # Enforce Conventional Commits here so an invalid/mistyped type doesn't silently produce a missing release.
 #
-# Callers trigger this on pull_request_target (not pull_request) so the check also runs on PRs from forks.
-# The action only reads the PR title from the event payload and never checks out
-# PR code, so running in the base-repo context is safe here.
+# Callers trigger this on pull_request: the action only reads the PR title, so it needs no secrets and no write
+# access. GitHub blocks pull_request_target on public repositories by default.
 name: PR title lint
 
 on:
