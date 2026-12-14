@@ -1,7 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Add-on for Node.js repos (use together with renovate/default). Repos that set enabledManagers must include \"nvm\" for the .nvmrc part. The npm constraint is the npm major that comes with the Node.js major in .nvmrc (Node 24: npm 11), so that Renovate writes lock files with the same npm as CI and developers; change it together with the Node.js major.",
-  "extends": [":maintainLockFilesMonthly"],
+  "description": "Add-on for Node.js repos (use together with renovate/default). Repos that set enabledManagers must include \"nvm\" for the .nvmrc part. The npm constraint is the npm major that comes with the Node.js major in .nvmrc (Node 24: npm 11), so that Renovate writes lock files with the same npm as CI and developers; change it together with the Node.js major. Lock file maintenance runs weekly on the regular Sunday schedule: Renovate's vulnerability alerts only update packages listed in package.json, so fixes for transitive dependencies come from this refresh, and a short monthly window is easily missed when a run hits the PR limits.",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* * * * 0"]
+  },
   "rangeStrategy": "bump",
   "constraints": {
     "npm": "^11.0.0"
