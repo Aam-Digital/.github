@@ -8,7 +8,7 @@
   "prConcurrentLimit": 5,
   "prHourlyLimit": 2,
   "labels": ["dependencies"],
-  "reviewers": ["sleidig"],
+  "reviewers": ["Abhinegi2"],
   "vulnerabilityAlerts": {
     "enabled": true,
     "schedule": ["at any time"],
